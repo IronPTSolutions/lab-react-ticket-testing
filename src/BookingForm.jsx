@@ -9,15 +9,16 @@ export default function BookingForm({ onReserve }) {
   function handleSubmit(event) {
     event.preventDefault();
 
-    if (!name) {
-      setError('Escribe tu nombre');
+    if (!name.trim()) {
+      setError("Escribe tu nombre");
       return;
     }
 
     onReserve({ name: name.trim(), tickets, total });
-    setName('');
+
+    setName("");
     setTickets(1);
-    setError('');
+    setError("");
   }
 
   return (
