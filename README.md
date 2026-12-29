@@ -109,3 +109,10 @@ Cread `src/App.test.jsx` y renderizad `<App />`. Completad una reserva y esperad
 - [React Testing Library · Limpieza con Vitest](https://testing-library.com/docs/react-testing-library/setup/#auto-cleanup-in-vitest)
 - [Testing Library · Búsquedas](https://testing-library.com/docs/queries/about/) y [selectOptions](https://testing-library.com/docs/user-event/utility/#selectoptions-deselectoptions)
 - [jest-dom · Comprobaciones del DOM](https://github.com/testing-library/jest-dom#with-vitest)
+
+
+## Corrección del error de validación
+
+El test del nombre vacío no detectaba el problema porque una cadena formada únicamente por espacios no es una cadena vacía y supera la condición `!name`.
+
+La solución ha sido aplicar `trim()` antes de validar el nombre, utilizando `!name.trim()` para impedir el envío de reservas sin un nombre válido.
